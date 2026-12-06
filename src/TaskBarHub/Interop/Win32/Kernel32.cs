@@ -24,6 +24,9 @@ internal static class Kernel32
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string ExeFile;
     }
 
+    [DllImport("kernel32.dll", EntryPoint = "GetModuleHandleW")]
+    public static extern IntPtr GetModuleHandle(IntPtr moduleName);
+
     [DllImport("kernel32.dll", SetLastError = true)]
     public static extern IntPtr OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, uint processId);
 

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 24px; background: #2b2b2b; font-family: Segoe UI, sans-serif; color: #eee; }
+  .row { display: flex; align-items: center; gap: 28px; padding: 14px 18px; margin-bottom: 12px; background: #1e1e1e; border-radius: 10px; }
+  .label { width: 150px; font-size: 18px; font-weight: 600; }
+  .label small { display: block; font-weight: 400; font-size: 13px; color: #aaa; }
+  .big { width: 160px; height: 160px; }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 8px 16px; border-radius: 6px; }
+  .dark { background: #101010; }
+  .light { background: #f0f0f0; }
+  svg.s48 { width: 48px; height: 48px; }
+  svg.s32 { width: 32px; height: 32px; }
+  svg.s24 { width: 24px; height: 24px; }
+  svg.s16 { width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="A" viewBox="0 0 256 256">
+      <rect x="20" y="24" width="150" height="118" rx="20" fill="#A8D1F7"/>
+      <rect x="53" y="69" width="150" height="118" rx="20" fill="#4AA3F0"/>
+      <rect x="86" y="114" width="150" height="118" rx="20" fill="#0067C0"/>
+      <rect x="86" y="114" width="150" height="34" rx="20" fill="#004C8F"/>
+      <rect x="86" y="132" width="150" height="16" fill="#004C8F"/>
+    </symbol>
+
+    <symbol id="B" viewBox="0 0 256 256">
+      <g stroke="#4AA3F0" stroke-width="16" stroke-linecap="round">
+        <line x1="128" y1="128" x2="56" y2="56"/>
+        <line x1="128" y1="128" x2="200" y2="56"/>
+        <line x1="128" y1="128" x2="56" y2="200"/>
+        <line x1="128" y1="128" x2="200" y2="200"/>
+      </g>
+      <rect x="20" y="20" width="72" height="72" rx="16" fill="#4AA3F0"/>
+      <rect x="164" y="20" width="72" height="72" rx="16" fill="#4AA3F0"/>
+      <rect x="20" y="164" width="72" height="72" rx="16" fill="#4AA3F0"/>
+      <rect x="164" y="164" width="72" height="72" rx="16" fill="#4AA3F0"/>
+      <circle cx="128" cy="128" r="50" fill="#0067C0"/>
+      <circle cx="128" cy="128" r="20" fill="#FFFFFF"/>
+    </symbol>
+
+    <symbol id="C" viewBox="0 0 256 256">
+      <rect x="16" y="8" width="224" height="208" rx="36" fill="#0067C0"/>
+      <rect x="44" y="36" width="76" height="70" rx="12" fill="#FFFFFF"/>
+      <rect x="136" y="36" width="76" height="70" rx="12" fill="#FFFFFF" opacity="0.75"/>
+      <rect x="44" y="120" width="76" height="70" rx="12" fill="#FFFFFF" opacity="0.75"/>
+      <rect x="136" y="120" width="76" height="70" rx="12" fill="#FFFFFF" opacity="0.5"/>
+      <rect x="72" y="230" width="112" height="18" rx="9" fill="#4AA3F0"/>
+    </symbol>
+
+    <symbol id="D" viewBox="0 0 256 256">
+      <rect x="14" y="30" width="56" height="48" rx="12" fill="#A8D1F7"/>
+      <rect x="14" y="104" width="56" height="48" rx="12" fill="#A8D1F7"/>
+      <rect x="14" y="178" width="56" height="48" rx="12" fill="#A8D1F7"/>
+      <path d="M86 70 L120 128 L86 186" fill="none" stroke="#4AA3F0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="138" y="60" width="104" height="136" rx="22" fill="#0067C0"/>
+      <rect x="138" y="60" width="104" height="34" rx="22" fill="#004C8F"/>
+      <rect x="138" y="78" width="104" height="16" fill="#004C8F"/>
+    </symbol>
+
+    <symbol id="E" viewBox="0 0 256 256">
+      <rect x="20" y="24" width="150" height="118" rx="20" fill="#A8D1F7"/>
+      <rect x="53" y="69" width="150" height="118" rx="20" fill="#4AA3F0"/>
+      <rect x="86" y="114" width="150" height="118" rx="20" fill="#0067C0"/>
+      <rect x="86" y="114" width="150" height="34" rx="20" fill="#004C8F"/>
+      <rect x="86" y="132" width="150" height="16" fill="#004C8F"/>
+      <circle cx="196" cy="60" r="52" fill="#FF8C00"/>
+      <text x="196" y="82" font-family="Segoe UI, Arial" font-weight="700" font-size="64" text-anchor="middle" fill="#FFFFFF">3</text>
+    </symbol>
+
+    <symbol id="F" viewBox="0 0 256 256">
+      <rect x="20" y="20" width="76" height="216" rx="20" fill="#0067C0"/>
+      <rect x="20" y="20" width="76" height="40" rx="20" fill="#004C8F"/>
+      <rect x="20" y="42" width="76" height="18" fill="#004C8F"/>
+      <rect x="160" y="20" width="76" height="216" rx="20" fill="#0067C0"/>
+      <rect x="160" y="20" width="76" height="40" rx="20" fill="#004C8F"/>
+      <rect x="160" y="42" width="76" height="18" fill="#004C8F"/>
+      <rect x="84" y="106" width="88" height="44" rx="10" fill="#4AA3F0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="rows"></div>
+
+<script>
+  const concepts = [
+    ["A", "Stack", "stacked windows"],
+    ["B", "Hub", "hub and spokes"],
+    ["C", "Grid button", "4 apps in 1 button"],
+    ["D", "Merge", "3 buttons into 1"],
+    ["E", "Stack + badge", "count like overlay"],
+    ["F", "H-monogram", "two windows + bridge"],
+  ];
+  const icon = (id, cls) => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+  const strip = (id, theme) =>
+    `<div class="bar ${theme}">${["s48", "s32", "s24", "s16"].map(c => icon(id, c)).join("")}</div>`;
+  document.getElementById("rows").innerHTML = concepts.map(([id, name, hint]) => `
+    <div class="row">
+      <div class="label">${id}. ${name}<small>${hint}</small></div>
+      ${icon(id, "big")}
+      ${strip(id, "dark")}
+      ${strip(id, "light")}
+    </div>`).join("");
+</script>
+</body>
+</html>

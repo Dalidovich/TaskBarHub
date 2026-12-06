@@ -16,6 +16,11 @@ internal static class User32
     public const int SwShowMinNoActive = 7;
     public const int SwRestore = 9;
     public const uint WmGetIcon = 0x007F;
+    public const uint WmSetIcon = 0x0080;
+    public const int IconSmall = 0;
+    public const uint ImageIcon = 1;
+    public const int SmCxIcon = 11;
+    public const int SmCxSmIcon = 49;
     public const uint WmDropFiles = 0x0233;
     public const uint SmtoAbortIfHung = 0x0002;
     public const int IconBig = 1;
@@ -112,6 +117,12 @@ internal static class User32
 
     [DllImport("user32.dll", EntryPoint = "SendMessageTimeoutW")]
     public static extern IntPtr SendMessageTimeout(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam, uint flags, uint timeout, out IntPtr result);
+
+    [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+    public static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll", EntryPoint = "LoadImageW")]
+    public static extern IntPtr LoadImage(IntPtr instance, IntPtr name, uint type, int width, int height, uint flags);
 
     [DllImport("user32.dll")]
     public static extern IntPtr CreateIconIndirect(ref IconInfo info);
