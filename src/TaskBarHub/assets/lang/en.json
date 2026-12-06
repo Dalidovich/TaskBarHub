@@ -1,0 +1,13 @@
+{
+  "Section.Group": "Group · {0}",
+  "Section.Windows": "Open windows · {0}",
+  "Group.DropHint": "Drop .exe or .lnk files here",
+  "Windows.Empty": "No open windows",
+  "Windows.Elevated": "admin",
+  "Button.Exit": "Exit",
+  "Status.ReadOnly": "Settings are not saved: folder is read-only",
+  "JumpList.Category": "Group",
+  "JumpList.Show": "Open hub",
+  "JumpList.Exit": "Exit hub",
+  "Badge.Description": "{0} in stack"
+}

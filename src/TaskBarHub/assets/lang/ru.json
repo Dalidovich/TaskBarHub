@@ -1,0 +1,13 @@
+{
+  "Section.Group": "Группа · {0}",
+  "Section.Windows": "Открытые окна · {0}",
+  "Group.DropHint": "Перетащите сюда .exe или .lnk",
+  "Windows.Empty": "Нет открытых окон",
+  "Windows.Elevated": "админ",
+  "Button.Exit": "Выход",
+  "Status.ReadOnly": "Настройки не сохраняются: папка только для чтения",
+  "JumpList.Category": "Группа",
+  "JumpList.Show": "Открыть хаб",
+  "JumpList.Exit": "Выйти из хаба",
+  "Badge.Description": "{0} в стопке"
+}
