@@ -13,7 +13,7 @@ public sealed class HubView : IDisposable
 {
     const string RemoveGlyph = "×";
     const string IncludeGlyph = "+";
-    const string ExcludeGlyph = "−";
+    const string ExcludeGlyph = "–";
 
     readonly Font font;
     readonly Localizer localizer;
